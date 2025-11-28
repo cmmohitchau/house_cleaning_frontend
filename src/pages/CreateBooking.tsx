@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { createBooking } from "@/apis/BookingApis"; // <-- your API
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 interface Booking {
   serviceId: number;
   bookingDateTime: string;
@@ -16,8 +16,22 @@ export const CreateBooking = () => {
   const [address, setAddress] = useState("");
   const [bookingDateTime, setBookingDateTime] = useState("");
   const [serviceId, setServiceId] = useState(0);
+  const [serviceName, setServiceName] = useState("");
+  const [pricing, setPricing] = useState(0);
   const navigate = useNavigate();
   const customerId = Number(localStorage.getItem("userId"));
+
+  const { state } = useLocation();
+  console.log("Received state:", state);
+
+  useEffect(() => {
+    if (state) {
+      setServiceId(state.serviceId);
+      setServiceName(state.serviceName);
+      setPricing(state.price);
+
+    }
+  }, [state]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,13 +70,20 @@ export const CreateBooking = () => {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Service ID */}
             <div className="space-y-1">
-              <Label>Service ID</Label>
+              <Label>Service Name</Label>
               <Input
-                type="number"
-                value={serviceId}
-                onChange={(e) => setServiceId(Number(e.target.value))}
-                placeholder="Enter service ID"
-                required
+                type="text"
+                value={serviceName}
+                disabled
+              />
+            </div>
+
+            <div className="space-y-1">
+              <Label>Service Name</Label>
+              <Input
+                type="text"
+                value={pricing}
+                disabled
               />
             </div>
 

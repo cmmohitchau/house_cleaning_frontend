@@ -1,5 +1,6 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { Button } from "./ui/button";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `px-3 py-2 text-[15px] ${
@@ -9,13 +10,35 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   }`;
 
 const Navbar: React.FC = () => {
+  const navigate = useNavigate();
+
+  // Get userId from localStorage initially
+  const [userId, setUserId] = useState<string | null>(
+    localStorage.getItem("userId")
+  );
+
+  // Listen for storage changes across tabs
+  useEffect(() => {
+    const handleStorageChange = () => {
+      const id = localStorage.getItem("userId");
+      setUserId(id);
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+    return () => window.removeEventListener("storage", handleStorageChange);
+  }, []);
+
+  // Logout
+  const handleLogout = () => {
+    localStorage.removeItem("userId");
+    setUserId(null); // immediate update in UI
+    navigate("/signin");
+  };
+
   return (
     <nav className="flex items-center gap-2 p-4 border-b border-gray-200">
       <NavLink to="/" className={navLinkClass}>
         Home
-      </NavLink>
-      <NavLink to="/about" className={navLinkClass}>
-        About
       </NavLink>
       <NavLink to="/services" className={navLinkClass}>
         Services
@@ -31,12 +54,21 @@ const Navbar: React.FC = () => {
       </NavLink>
 
       <div className="ml-auto flex gap-2">
-        <NavLink to="/signin" className={navLinkClass}>
-          Sign In
-        </NavLink>
-        <NavLink to="/signup" className={navLinkClass}>
-          Sign Up
-        </NavLink>
+        {userId ? (
+          <Button
+            className="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded"
+            onClick={handleLogout}
+          >
+            Log Out
+          </Button>
+        ) : (
+          <Button
+            className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded"
+            onClick={() => navigate("/signin")}
+          >
+            Sign In
+          </Button>
+        )}
       </div>
     </nav>
   );

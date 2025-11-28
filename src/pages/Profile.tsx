@@ -1,8 +1,10 @@
 import { getUser } from "@/apis/AuthApis";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@radix-ui/react-label";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 
 export interface UserData {
@@ -18,7 +20,7 @@ export const Profile =  () => {
   console.log("localStorage userId : " , localStorage.getItem('userId'));
   console.log("Type of userId : " , typeof(localStorage.getItem('userId')));
   
-
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -56,6 +58,10 @@ export const Profile =  () => {
             <Input value={user?.role || ""} disabled />
           </div>
 
+          <div className="flex justify-between">
+          <Button onClick={() => navigate('/createService')}>Add Services</Button>
+          <Button className="bg-red-600 hover:bg-red-700" onClick={() => navigate('/deleteService')}>Delete Services</Button>
+          </div>
 
         </CardContent>
       </Card>

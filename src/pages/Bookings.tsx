@@ -18,6 +18,7 @@ export const Bookings = () => {
     async function fetchBookings() {
       const response = await allBookings();
       setBookings(response);
+      console.log("All Bookings fetched:", response);
     }
     fetchBookings();
   }, []);
@@ -31,7 +32,7 @@ export const Bookings = () => {
 
         <CardContent>
           <Table>
-            <TableCaption>Your recent bookings.</TableCaption>
+            <TableCaption>All bookings</TableCaption>
 
             <TableHeader>
               <TableRow>
@@ -54,9 +55,9 @@ export const Bookings = () => {
                 bookings.map((b: any) => (
                   <TableRow key={b.id}>
                     <TableCell>{b.id}</TableCell>
-                    <TableCell>{b.customerName || "N/A"}</TableCell>
-                    <TableCell>{b.serviceName || "N/A"}</TableCell>
-                    <TableCell>{b.date || "N/A"}</TableCell>
+                    <TableCell>{b.customer.name || "N/A"}</TableCell>
+                    <TableCell>{b.service.name || "N/A"}</TableCell>
+                    <TableCell>{b.bookingDateTime || "N/A"}</TableCell>
                     <TableCell>
                       <span
                         className={`px-2 py-1 rounded text-sm ${

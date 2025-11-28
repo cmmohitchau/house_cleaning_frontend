@@ -1,14 +1,7 @@
 import axios from "axios";
 import { API_BASE_URL } from "./AuthApis";
 
-
-const getAllServices = async () => {
-    // Implementation for fetching all services
-    const response = await axios.get(`${API_BASE_URL}/services`);
-    return response.data;   
-}
-
-interface Service {
+export interface ServiceInerface {
 name: string;
 description: string;
 price: number;
@@ -24,8 +17,13 @@ interface ServiceResponse {
 }
 
 
-const createService = async (serviceData: Service) : Promise<ServiceResponse> => {
-    // Implementation for creating a new service
+const getAllServices = async () => {
+    // Implementation for fetching all services
+    const response = await axios.get(`${API_BASE_URL}/services`);
+    return response.data;   
+}
+
+const createService = async (serviceData: ServiceInerface) : Promise<ServiceResponse> => {
     const response = await axios.post(`${API_BASE_URL}/services`, serviceData);
     return response.data;
 }

@@ -43,10 +43,10 @@ export const MyBooking = () => {
             <TableHeader>
               <TableRow>
                 <TableHead className="font-semibold">Booking ID</TableHead>
-                <TableHead className="font-semibold">Service</TableHead>
+                <TableHead className="font-semibold">Service Name</TableHead>
                 <TableHead className="font-semibold">Date</TableHead>
                 <TableHead className="font-semibold">Address</TableHead>
-                <TableHead className="font-semibold">Status</TableHead>
+                <TableHead className="font-semibold">Price</TableHead>
               </TableRow>
             </TableHeader>
 
@@ -61,9 +61,10 @@ export const MyBooking = () => {
                 bookings.map((b: any) => (
                   <TableRow key={b.id}>
                     <TableCell>{b.id}</TableCell>
-                    <TableCell>{b.serviceName || "N/A"}</TableCell>
+                    <TableCell>{b.service.name || "N/A"}</TableCell>
                     <TableCell>{b.bookingDateTime}</TableCell>
                     <TableCell>{b.address}</TableCell>
+                    <TableCell>{b.service.price}</TableCell>
                   </TableRow>
                 ))
               )}

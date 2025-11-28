@@ -7,6 +7,9 @@ import SignUpPage from './pages/Singup'
 import SigninPage from './pages/Signin'
 import { Home } from './pages/Home'
 import Navbar from './components/Navbar'
+import { CreateService } from './pages/CreateService'
+import { CreateBooking } from './pages/CreateBooking'
+import { DeleteService } from './pages/DeleteService'
 function App() {
 
   return (
@@ -21,6 +24,10 @@ function App() {
         <Route path='/myBooking' element={<MyBooking />} />
         <Route path='/signin' element={<SigninPage />} />
         <Route path='/signup' element={<SignUpPage />} />
+        <Route path='*' element={<div>404 Not Found</div>} />
+        <Route path='/createService' element={<CreateService />} />
+        <Route path='/create-booking' element={<CreateBooking />} />
+        <Route path='/deleteService' element={<DeleteService />} />
       </Routes>
       
     </BrowserRouter>
